@@ -7,7 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#2792c3">
   <title>Hanalink</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="icon" href="Kame-Shiro-Noir.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="Kame-Shiro-Noir.jpg">
   <link rel="stylesheet" href="style.css">
   <!-- Cloudflare Web Analytics / GA4: ID は config.js で設定（js/analytics.js が読み込む） -->
 </head>
@@ -22,7 +23,7 @@
     <!-- トップ -->
     <section id="view-top" class="view">
       <div class="card center">
-        <p class="lead">4桁の部屋番号で、その場限りの1対1チャットやURLの受け渡しができます。</p>
+        <p class="lead">その場限りの1対1のチャットができます。</p>
         <div class="choices">
           <button type="button" class="btn big" id="btn-send">送る</button>
           <button type="button" class="btn big" id="btn-receive">受け取る</button>
@@ -60,7 +61,7 @@
         <div class="info">
           <span class="label">部屋番号</span>
           <span class="room-code" id="room-code"></span>
-          <button type="button" class="btn ghost small" id="btn-copy-code">コピー</button>
+          <button type="button" class="btn ghost icon" id="btn-copy-code" aria-label="部屋番号をコピー" title="コピー"></button>
         </div>
         <div class="info">
           <span class="label">残り時間</span>
@@ -89,7 +90,7 @@
           <h2 id="chat-title">チャット</h2>
           <div class="messages" id="messages" aria-live="polite"></div>
           <form class="composer" id="composer">
-            <textarea id="input" rows="2" maxlength="1000" aria-label="メッセージ" placeholder="メッセージやURLを入力"></textarea>
+            <textarea id="input" rows="2" maxlength="1000" aria-label="メッセージ" placeholder="メッセージ入力"></textarea>
             <button type="submit" class="btn" id="btn-send-msg">送信</button>
           </form>
         </div>
@@ -97,7 +98,18 @@
     </section>
   </main>
 
-  <footer class="muted">データは一時的なものです。大切な情報やパスワードは送らないでください。</footer>
+  <dialog class="dialog" id="confirm-delete" aria-labelledby="confirm-title">
+    <div class="dialog-head"><h2 id="confirm-title">部屋の削除</h2></div>
+    <div class="dialog-body">
+      <p>部屋を削除しますか？<br>会話も消えます。</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="btn-delete-no">キャンセル</button>
+        <button type="button" class="btn danger solid" id="btn-delete-yes">削除する</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="muted"><span>データは一時的なものです。</span><span>大切な情報やパスワードは送らないでください。</span></footer>
 
   <script type="module" src="js/app.js"></script>
 </body>

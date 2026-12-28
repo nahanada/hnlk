@@ -6,6 +6,7 @@
   --text: #333;
   --border: #d9e2e8;
   --danger: #c0392b;
+  --num-font: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -20,6 +21,7 @@ header.site {
 header.site .title { margin: 0; font-size: 1.5rem; line-height: 1.5; }
 main { max-width: 960px; margin: 0 auto; padding: 16px; }
 footer { text-align: center; padding: 0 16px 16px; }
+footer span { display: inline-block; } /* 折り返すときは文の切れ目で改行 */
 h2 { font-size: 1.05rem; margin: 0 0 8px; color: var(--main); }
 .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
 .center { max-width: 480px; margin-inline: auto; text-align: center; }
@@ -36,7 +38,9 @@ h2 { font-size: 1.05rem; margin: 0 0 8px; color: var(--main); }
 .btn.ghost:hover { background: #eaf5fa; }
 .btn.danger { background: #fff; color: var(--danger); border-color: var(--danger); }
 .btn.danger:hover { background: #fdecea; }
-.btn.small { padding: 2px 10px; font-size: .85rem; }
+.btn.icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border-radius: 5px; }
+.btn.icon svg { width: 14px; height: 14px; }
+.btn.danger.solid { background: var(--danger); color: #fff; }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn:disabled:not(.ghost):not(.danger):hover { background: var(--main); }
 .link { background: none; border: 0; color: var(--main); font: inherit; text-decoration: underline; cursor: pointer; }
@@ -53,7 +57,7 @@ h2 { font-size: 1.05rem; margin: 0 0 8px; color: var(--main); }
 
 .code-input {
   display: block; width: 8em; margin: 0 auto 16px; padding: 8px; text-align: center;
-  font: bold 2rem/1.2 ui-monospace, Consolas, monospace; letter-spacing: .3em;
+  font: 2rem/1.2 var(--num-font); letter-spacing: .2em;
   border: 2px solid var(--border); border-radius: 10px;
 }
 
@@ -61,10 +65,18 @@ h2 { font-size: 1.05rem; margin: 0 0 8px; color: var(--main); }
 .info { display: flex; align-items: center; gap: 8px; }
 .info .label { color: #777; font-size: .85rem; }
 .info.actions { margin-left: auto; }
-.room-code { font: bold 2rem/1 ui-monospace, Consolas, monospace; letter-spacing: .15em; color: var(--main); }
-.timer { font: bold 1.5rem/1 ui-monospace, Consolas, monospace; }
+.room-code, .timer { font: 1.75rem/1 var(--num-font); font-variant-numeric: tabular-nums; }
+.room-code { color: var(--main); }
 .timer.warn, .timer.expired { color: var(--danger); }
 .timer.expired { font-family: inherit; font-size: 1.1rem; }
+.dialog { width: min(360px, 92vw); padding: 0; border: 0; border-radius: 12px; color: var(--text); overflow: hidden; }
+.dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.dialog-head { background: var(--main); color: #fff; padding: 10px 16px; }
+.dialog-head h2 { margin: 0; color: #fff; }
+.dialog-body { padding: 16px; text-align: center; }
+.dialog-body p { margin: 0 0 16px; }
+.dialog-actions { display: flex; justify-content: center; gap: 8px; }
+.dialog-actions .btn { flex: 1; }
 
 .view-host .guest-only, .view-guest .host-only { display: none !important; }
 .view-host .room-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -91,7 +103,7 @@ h2 { font-size: 1.05rem; margin: 0 0 8px; color: var(--main); }
 }
 .msg.mine .bubble { background: #dcf0fa; border-color: #b5dcee; }
 .bubble a { color: var(--main-dark); }
-.bubble .btn.small { margin-left: 6px; vertical-align: baseline; }
+.bubble .btn.icon { width: 22px; height: 22px; margin-left: 4px; vertical-align: middle; }
 .composer { display: flex; gap: 8px; align-items: stretch; }
 .composer textarea {
   flex: 1; min-width: 0; resize: vertical; padding: 8px; font: inherit; font-size: 1rem;

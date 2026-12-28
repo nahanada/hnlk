@@ -10,6 +10,14 @@ const el = (tag, className, text) => {
   return e;
 };
 
+// 記号は固定の SVG（ユーザー入力は混ぜない）
+const svg = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const ICONS = {
+  copy: svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>'),
+  done: svg('<path d="M5 13l4 4L19 7"/>'),
+  fail: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+};
+
 let room = null; // 表示中の部屋の状態
 
 function show(view) {
@@ -23,14 +31,15 @@ function notice(message = '') {
 }
 
 async function copy(text, button) {
-  const label = button.dataset.label ?? (button.dataset.label = button.textContent);
+  let result = ['done', 'コピー済み'];
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = 'コピー済み';
   } catch {
-    button.textContent = 'コピー失敗';
+    result = ['fail', 'コピー失敗'];
   }
-  setTimeout(() => { button.textContent = label; }, 1500);
+  button.innerHTML = ICONS[result[0]];
+  button.title = result[1];
+  setTimeout(() => { button.innerHTML = ICONS.copy; button.title = 'コピー'; }, 1500);
 }
 
 // ---------- 部屋の表示 ----------
@@ -49,6 +58,7 @@ function openRoom(role, code, extra = {}) {
   $('timer').className = 'timer';
   $('input').value = '';
   $('btn-home').hidden = true;
+  $('confirm-delete').close();
   $('btn-delete').hidden = false;
   $('btn-leave').hidden = false;
   renderGuests();
@@ -123,6 +133,7 @@ function endRoom(reason) {
   $('timer').textContent = reason;
   $('timer').className = 'timer expired';
   $('btn-delete').hidden = true;
+  $('confirm-delete').close();
   $('btn-leave').hidden = true;
   $('btn-home').hidden = false;
   setLocked(true);
@@ -177,8 +188,11 @@ function messageNode(message, peerName) {
     a.href = part.value;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    const button = el('button', 'btn ghost small', 'コピー');
+    const button = el('button', 'btn ghost icon');
     button.type = 'button';
+    button.innerHTML = ICONS.copy;
+    button.title = 'コピー';
+    button.setAttribute('aria-label', 'URLをコピー');
     button.addEventListener('click', () => copy(part.value, button));
     bubble.append(a, button);
   }
@@ -257,10 +271,14 @@ $('btn-extend').addEventListener('click', (e) => {
     .then(() => { if (room === current) setLocked(current.ended); });
 });
 
-$('btn-delete').addEventListener('click', (e) => {
-  if (!confirm('部屋を削除しますか？ 会話も消えます。')) return;
+$('btn-delete').addEventListener('click', () => {
+  $('confirm-delete').showModal(); // 最初の「キャンセル」にフォーカスが当たる
+});
+$('btn-delete-no').addEventListener('click', () => { $('confirm-delete').close(); });
+$('btn-delete-yes').addEventListener('click', () => {
   const current = room;
-  run(e.currentTarget, async () => {
+  $('confirm-delete').close();
+  run($('btn-delete'), async () => {
     current.ended = true; // 自分の削除による通知は無視する
     try {
       await api.deleteRoom(current.code);
@@ -297,6 +315,7 @@ $('input').addEventListener('keydown', (e) => {
   $('composer').requestSubmit();
 });
 
+$('btn-copy-code').innerHTML = ICONS.copy;
 initAnalytics();
 if (!api.isConfigured) {
   notice('Firebase の設定がまだです。docs/config.js を設定してください（README 参照）。');
