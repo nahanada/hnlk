@@ -209,7 +209,7 @@ function renderMessages() {
   if (!messages.length) {
     const sentences = room.role === 'guest'
       ? ['ホストからのメッセージを待っています。', 'こちらから先に送ることもできます。']
-      : [guestId ? 'まだメッセージはありません。' : '受け取り側が入室すると会話できます。'];
+      : [guestId ? 'まだメッセージはありません。' : '入室者がいると会話できます。'];
     const placeholder = el('p', 'placeholder');
     placeholder.append(...sentences.map((s) => el('span', '', s)));
     box.replaceChildren(placeholder);
@@ -267,10 +267,13 @@ $('join-form').addEventListener('submit', (e) => {
 
 $('btn-copy-code').addEventListener('click', (e) => copy(room.code, e.currentTarget));
 
-$('btn-extend').addEventListener('click', (e) => {
-  const current = room;
-  run(e.currentTarget, () => api.extendRoom(current.code), '延長できませんでした。')
-    .then(() => { if (room === current) setLocked(current.ended); });
+// 連打できるようにボタンは無効化しない（加算はサーバー側で行うので取りこぼさない）
+$('btn-extend').addEventListener('click', () => {
+  notice();
+  api.extendRoom(room.code).catch((e) => {
+    console.error(e);
+    notice('時間を追加できませんでした。');
+  });
 });
 
 $('btn-delete').addEventListener('click', () => {

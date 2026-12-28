@@ -88,5 +88,5 @@ export function sendMessage(code, guestId, sender, text) {
   return set(push(child(roomRef(code), `messages/${guestId}`)), { sender, text, createdAt: serverTimestamp() });
 }
 
-export const extendRoom = (code) => set(roomRef(code, '/meta/expiresAt'), increment(5 * 60000));
+export const extendRoom = (code) => set(roomRef(code, '/meta/expiresAt'), increment(60000));
 export const deleteRoom = (code) => remove(roomRef(code));

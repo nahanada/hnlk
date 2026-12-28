@@ -23,6 +23,7 @@ main { max-width: 960px; margin: 0 auto; padding: 16px; }
 footer { text-align: center; padding: 0 16px 16px; }
 footer span, .placeholder span { display: inline-block; } /* 折り返すときは文の切れ目で改行 */
 h2 { font-size: 1.05rem; margin: 0 0 8px; color: var(--main); }
+.guests h2, #chat-title { text-align: center; }
 .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
 .center { max-width: 480px; margin-inline: auto; text-align: center; }
 .muted { color: #777; font-size: .85rem; }
@@ -30,7 +31,7 @@ h2 { font-size: 1.05rem; margin: 0 0 8px; color: var(--main); }
 
 .btn {
   background: var(--main); color: #fff; border: 1px solid var(--main); border-radius: 6px;
-  padding: 8px 16px; font: inherit; cursor: pointer;
+  padding: 8px 16px; font: inherit; cursor: pointer; touch-action: manipulation;
 }
 .btn:hover { background: var(--main-dark); }
 .btn.big { font-size: 1.35rem; font-weight: bold; border-radius: 15px; padding: 10px 20px; min-width: 210px; }
