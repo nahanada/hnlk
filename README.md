@@ -80,5 +80,6 @@ Firestore の TTL による削除は無料枠の対象外で、課金の有効�
 - Firebase の API キーは公開前提の値です。不正利用が心配な場合は App Check を追加してください。
 
 ## 現在の設定
+- Firebase: プロジェクト `hnlk-4e0fa`（Spark）。匿名認証、Realtime Database（シンガポール）、承認済みドメイン `nahanada.github.io`。ルールを変えたらコンソールか CLI で公開し直すこと。
 - Cloudflare Web Analytics: `nahanada.github.io` の登録を他のサイトと共用（集計はパスで区別）。
 - GA4: プロパティ `hanada` のウェブストリーム `hnlk`。共有したURLが送られないよう、**拡張計測機能はオフ**のままにすること。

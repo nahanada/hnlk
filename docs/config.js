@@ -2,11 +2,11 @@
 
 // Firebase コンソール > プロジェクトの設定 > マイアプリ（ウェブ）の値
 export const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  databaseURL: 'https://YOUR_PROJECT_ID-default-rtdb.asia-southeast1.firebasedatabase.app',
-  projectId: 'YOUR_PROJECT_ID',
-  appId: 'YOUR_APP_ID',
+  apiKey: 'AIzaSyC_MAqTS7_G71NvMVjSLw2rA7wAGfA1gUI',
+  authDomain: 'hnlk-4e0fa.firebaseapp.com',
+  databaseURL: 'https://hnlk-4e0fa-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: 'hnlk-4e0fa',
+  appId: '1:599310805433:web:6110ca5d8d4b9e75f26e68',
 };
 
 // アナリティクス。空文字のままなら何も読み込みません。
