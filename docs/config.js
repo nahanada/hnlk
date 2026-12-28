@@ -11,6 +11,6 @@ export const firebaseConfig = {
 
 // アナリティクス。空文字のままなら何も読み込みません。
 export const analytics = {
-  cloudflareToken: '', // Cloudflare Web Analytics でサイト追加後に表示されるトークン
-  ga4Id: '',           // GA4 の測定ID（G-XXXXXXXXXX）
+  cloudflareToken: '359d5fcb2680499caeee96253cda6858', // Cloudflare Web Analytics でサイト追加後に表示されるトークン
+  ga4Id: 'G-EQQZ5S0Q8D',         // GA4 の測定ID（G-XXXXXXXXXX）
 };

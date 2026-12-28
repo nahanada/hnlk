@@ -12,6 +12,7 @@ function addScript(src, attrs = {}) {
 export function initAnalytics() {
   if (analytics.cloudflareToken) {
     addScript('https://static.cloudflareinsights.com/beacon.min.js', {
+      type: 'module',
       'data-cf-beacon': JSON.stringify({ token: analytics.cloudflareToken }),
     });
   }
