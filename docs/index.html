@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#2792c3">
+  <title>Hanalink</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <!-- Cloudflare Web Analytics / GA4: ID は config.js で設定（js/analytics.js が読み込む） -->
+</head>
+<body>
+  <header class="site">
+    <h1 class="title">Hanalink</h1>
+  </header>
+
+  <main>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <!-- トップ -->
+    <section id="view-top" class="view">
+      <div class="card center">
+        <p class="lead">4桁の部屋番号で、その場限りの1対1チャットやURLの受け渡しができます。</p>
+        <div class="choices">
+          <button type="button" class="btn big" id="btn-send">送る</button>
+          <button type="button" class="btn big" id="btn-receive">受け取る</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 送る: 部屋の作成 -->
+    <section id="view-create" class="view" hidden>
+      <div class="card center">
+        <h2>有効期限</h2>
+        <div class="segment" role="radiogroup" aria-label="有効期限">
+          <label><input type="radio" name="minutes" value="3"><span>3分</span></label>
+          <label><input type="radio" name="minutes" value="5" checked><span>5分</span></label>
+          <label><input type="radio" name="minutes" value="10"><span>10分</span></label>
+        </div>
+        <button type="button" class="btn big" id="btn-create">部屋を作る</button>
+        <p><button type="button" class="link back">トップへ戻る</button></p>
+      </div>
+    </section>
+
+    <!-- 受け取る: 番号入力 -->
+    <section id="view-join" class="view" hidden>
+      <form class="card center" id="join-form">
+        <h2><label for="join-code">部屋番号（4桁）</label></h2>
+        <input id="join-code" class="code-input" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="0000" required>
+        <button type="submit" class="btn big" id="btn-join">入室する</button>
+        <p><button type="button" class="link back">トップへ戻る</button></p>
+      </form>
+    </section>
+
+    <!-- 部屋（送る側・受け取る側 共通） -->
+    <section id="view-room" class="view" hidden>
+      <div class="card room-info">
+        <div class="info">
+          <span class="label">部屋番号</span>
+          <span class="room-code" id="room-code"></span>
+          <button type="button" class="btn ghost small" id="btn-copy-code">コピー</button>
+        </div>
+        <div class="info">
+          <span class="label">残り時間</span>
+          <span class="timer" id="timer" role="timer">--:--</span>
+        </div>
+        <div class="info guest-only">
+          <span class="label">あなたの名前</span>
+          <strong id="my-name"></strong>
+        </div>
+        <div class="info actions">
+          <button type="button" class="btn host-only" id="btn-extend">5分延長</button>
+          <button type="button" class="btn danger host-only" id="btn-delete">部屋を削除</button>
+          <button type="button" class="btn ghost guest-only" id="btn-leave">退室</button>
+          <button type="button" class="btn" id="btn-home" hidden>トップへ戻る</button>
+        </div>
+      </div>
+
+      <div class="room-body">
+        <aside class="card guests host-only">
+          <h2>受け取り側</h2>
+          <p class="muted" id="no-guests">まだ誰も入室していません。部屋番号を伝えてください。</p>
+          <ul id="guest-list"></ul>
+        </aside>
+
+        <div class="card chat">
+          <h2 id="chat-title">チャット</h2>
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <form class="composer" id="composer">
+            <textarea id="input" rows="2" maxlength="1000" aria-label="メッセージ" placeholder="メッセージやURLを入力"></textarea>
+            <button type="submit" class="btn" id="btn-send-msg">送信</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted">データは一時的なものです。大切な情報やパスワードは送らないでください。</footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

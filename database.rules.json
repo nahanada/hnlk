@@ -1,0 +1,46 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".write": "auth != null && $code.matches(/^[0-9]{4}$/) && ((data.child('meta/expiresAt').exists() && data.child('meta/expiresAt').val() > now && data.child('meta/hostUid').val() === auth.uid) || ((!data.exists() || data.child('meta/expiresAt').val() <= now) && (!newData.exists() || (newData.child('meta/hostUid').val() === auth.uid && !newData.child('guests').exists() && !newData.child('messages').exists()))))",
+        "meta": {
+          ".read": "auth != null",
+          ".validate": "newData.hasChildren(['hostUid', 'createdAt', 'expiresAt', 'status'])",
+          "hostUid": { ".validate": "newData.val() === auth.uid" },
+          "createdAt": { ".validate": "newData.val() === now" },
+          "expiresAt": { ".validate": "newData.isNumber() && newData.val() > now && newData.val() <= now + 86400000" },
+          "status": { ".validate": "newData.val() === 'open'" },
+          "$other": { ".validate": false }
+        },
+        "guests": {
+          ".read": "auth != null && data.parent().child('meta/hostUid').val() === auth.uid && data.parent().child('meta/expiresAt').val() > now",
+          "$guest": {
+            ".read": "auth != null && auth.uid === $guest",
+            ".write": "auth != null && auth.uid === $guest && !data.exists() && root.child('rooms/' + $code + '/meta/expiresAt').val() > now",
+            ".validate": "newData.hasChildren(['name', 'joinedAt'])",
+            "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20" },
+            "joinedAt": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        },
+        "messages": {
+          ".read": "auth != null && data.parent().child('meta/hostUid').val() === auth.uid && data.parent().child('meta/expiresAt').val() > now",
+          "$guest": {
+            ".read": "auth != null && auth.uid === $guest && root.child('rooms/' + $code + '/guests/' + $guest).exists()",
+            "$msg": {
+              ".write": "auth != null && auth.uid === $guest && !data.exists() && root.child('rooms/' + $code + '/guests/' + $guest).exists() && root.child('rooms/' + $code + '/meta/expiresAt').val() > now",
+              ".validate": "newData.hasChildren(['sender', 'text', 'createdAt']) && root.child('rooms/' + $code + '/guests/' + $guest).exists()",
+              "sender": { ".validate": "(newData.val() === 'host' && root.child('rooms/' + $code + '/meta/hostUid').val() === auth.uid) || (newData.val() === 'guest' && auth.uid === $guest)" },
+              "text": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1000" },
+              "createdAt": { ".validate": "newData.val() === now" },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
