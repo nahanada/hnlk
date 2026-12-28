@@ -207,10 +207,12 @@ function renderMessages() {
   $('chat-title').textContent = room.role === 'guest' ? 'ホストとのチャット' : peer ? `${peer} さんとのチャット` : 'チャット';
   const messages = guestId ? messagesOf(guestId) : [];
   if (!messages.length) {
-    const text = room.role === 'guest'
-      ? 'ホストからのメッセージを待っています。こちらから先に送ることもできます。'
-      : guestId ? 'まだメッセージはありません。' : '受け取り側が入室すると会話できます。';
-    box.replaceChildren(el('p', 'placeholder', text));
+    const sentences = room.role === 'guest'
+      ? ['ホストからのメッセージを待っています。', 'こちらから先に送ることもできます。']
+      : [guestId ? 'まだメッセージはありません。' : '受け取り側が入室すると会話できます。'];
+    const placeholder = el('p', 'placeholder');
+    placeholder.append(...sentences.map((s) => el('span', '', s)));
+    box.replaceChildren(placeholder);
     return;
   }
   box.replaceChildren(...messages.map((m) => messageNode(m, peer ?? '')));
